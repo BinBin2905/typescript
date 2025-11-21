@@ -1,0 +1,134 @@
+import { getEmailDescription, getTextMessageDescription, } from "./utils";
+// ====================================================================
+// TEXTMESSAGE & EMAILMESSAGE TYPE TESTS
+// ====================================================================
+describe("TextMessage and EmailMessage", () => {
+    it("TextMessage should extend Message", () => {
+    });
+    it("EmailMessage should extend Message", () => {
+    });
+});
+// ====================================================================
+// EMAIL DESCRIPTION TESTS
+// ====================================================================
+describe("getEmailDescription", () => {
+    const runCases = [
+        [
+            {
+                id: "e1",
+                sender: "noreply@support.ai",
+                recipient: "user@example.com",
+                timestamp: 1679932900,
+                subject: "Welcome!",
+                body: "Thanks for joining Support.ai.",
+            },
+            "[EMAIL] Welcome!: Thanks for joining Support.ai.",
+        ],
+        [
+            {
+                id: "e2",
+                sender: "support@support.ai",
+                recipient: "admin@example.com",
+                timestamp: 1679932910,
+                subject: "Monthly Report",
+                body: "Here is your usage summary.",
+            },
+            "[EMAIL] Monthly Report: Here is your usage summary.",
+        ],
+    ];
+    const submitCases = [
+        [
+            {
+                id: "e99",
+                sender: "auto@support.ai",
+                recipient: "you@example.com",
+                timestamp: 1679932999,
+                subject: "Trial Ending Soon",
+                body: "Upgrade now to keep using Support.ai.",
+            },
+            "[EMAIL] Trial Ending Soon: Upgrade now to keep using Support.ai.",
+        ],
+    ];
+    // Jest: define your own flag
+    const withSubmit = false;
+    it("Should take EmailMessage as a parameter", () => {
+    });
+    const testCases = withSubmit ? runCases.concat(submitCases) : runCases;
+    for (let i = 0; i < testCases.length; i++) {
+        const [input, expected] = testCases[i];
+        console.log(`Email ID: ${input.id}`);
+        console.log(`Subject: ${input.subject}`);
+        console.log(`Expected Description: ${expected}`);
+        it(`Returns correct description for subject: "${input.subject}"`, () => {
+            const result = getEmailDescription(input);
+            expect(result).toBe(expected);
+        });
+        console.log();
+    }
+    if (!withSubmit) {
+        const numSkipped = submitCases.length;
+        console.log(`- Skip: ${numSkipped} test case(s) for submit`);
+    }
+});
+// ====================================================================
+// TEXT MESSAGE DESCRIPTION TESTS
+// ====================================================================
+describe("getTextMessageDescription", () => {
+    const runCases = [
+        [
+            {
+                id: "t1",
+                sender: "bot@support.ai",
+                recipient: "+15551234567",
+                timestamp: 1679932800,
+                text: "Your code is ready!",
+                carrier: "Verizon",
+            },
+            "[TEXT] Your code is ready! - Sent via Verizon",
+        ],
+        [
+            {
+                id: "t2",
+                sender: "bot@support.ai",
+                recipient: "+15557654321",
+                timestamp: 1679932810,
+                text: "Don't forget your meeting.",
+                carrier: "AT&T",
+            },
+            "[TEXT] Don't forget your meeting. - Sent via AT&T",
+        ],
+    ];
+    const submitCases = [
+        [
+            {
+                id: "t99",
+                sender: "reminder@support.ai",
+                recipient: "+19998887777",
+                timestamp: 1679932999,
+                text: "Your support session starts in 10 minutes.",
+                carrier: "T-Mobile",
+            },
+            "[TEXT] Your support session starts in 10 minutes. - Sent via T-Mobile",
+        ],
+    ];
+    const withSubmit = false;
+    it("Should take TextMessage as a parameter", () => {
+    });
+    const testCases = withSubmit ? runCases.concat(submitCases) : runCases;
+    for (let i = 0; i < testCases.length; i++) {
+        const [input, expected] = testCases[i];
+        console.log(`Text ID: ${input.id}`);
+        console.log(`Carrier: ${input.carrier}`);
+        console.log(`Expected Description: ${expected}`);
+        it(`Returns correct description for carrier: "${input.carrier}"`, () => {
+            const result = getTextMessageDescription(input);
+            expect(result).toBe(expected);
+        });
+        console.log();
+    }
+    if (!withSubmit) {
+        const numSkipped = submitCases.length;
+        console.log(`- Skip: ${numSkipped} test case(s) for submit`);
+    }
+});
+//# sourceMappingURL=main.test.js.map

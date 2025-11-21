@@ -1,0 +1,6 @@
+export type LogLevel = "info" | "warn" | "error";
+export type LogSourceType = "api" | "database" | "auth";
+export type LogMessage = `${LogLevel}: ${string}`;
+export type LogSource = `${LogSourceType}_${number}`;
+export declare function createLogEntry(message: LogMessage, source: LogSource): string;
+//# sourceMappingURL=utils.d.ts.map

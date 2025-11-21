@@ -1,0 +1,38 @@
+import type { InputTypeOf } from "./utils";
+
+type Expect<T extends true> = T;
+type Equal<X, Y> = (<T>() => T extends X ? 1 : 2) extends <T>() => T extends Y
+  ? 1
+  : 2
+  ? true
+  : false;
+
+type SignupForm = {
+  name: string;
+  email: string;
+};
+
+function submitForm(_: SignupForm): boolean {
+  return true;
+}
+
+function resetForm(): void {}
+
+// ---- Type Tests (Checked by TypeScript at compile time) ----
+
+type _Test1 = Expect<Equal<InputTypeOf<typeof submitForm>, SignupForm>>;
+type _Test2 = Expect<Equal<InputTypeOf<typeof resetForm>, unknown>>;
+type _Test3 = Expect<Equal<InputTypeOf<null>, unknown>>;
+type _Test4 = Expect<Equal<InputTypeOf<number>, unknown>>;
+type _Test5 = Expect<
+  Equal<InputTypeOf<(input: { foo: string }) => void>, { foo: string }>
+>;
+
+// ---- Jest section so Jest recognizes the file as a valid test suite ----
+
+describe("InputTypeOf Type Tests (compile-time)", () => {
+  it("should compile successfully if all type tests pass", () => {
+    // Jest không thể test type → chỉ cần pass qua
+    expect(true).toBe(true);
+  });
+});

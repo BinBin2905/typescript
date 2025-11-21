@@ -1,0 +1,2 @@
+export declare function pair<A, B>(a: A[], b: B[]): [A, B][];
+//# sourceMappingURL=utils.d.ts.map
